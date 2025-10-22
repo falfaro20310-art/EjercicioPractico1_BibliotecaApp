@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="base :: content">
+  <div>
+    <h2 class="text-center mb-4">Bienvenido a la Biblioteca Universitaria</h2>
+
+    <div class="card shadow p-4 mb-4">
+      <h4 class="text-primary">Libro destacado</h4>
+      <div th:if="${libroNuevo != null}">
+        <p><strong>Título:</strong> <span th:text="${libroNuevo.titulo}"></span></p>
+        <p><strong>Autor:</strong> <span th:text="${libroNuevo.autor}"></span></p>
+        <p><strong>Descripción:</strong> <span th:text="${libroNuevo.descripcion}"></span></p>
+      </div>
+      <div th:if="${libroNuevo == null}">
+        <p>No hay libros disponibles actualmente.</p>
+      </div>
+    </div>
+
+    <h4 class="text-center text-success">Video recomendado</h4>
+    <div class="text-center">
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/sYgA6D7Wo_U"
+        title="Importancia de la lectura" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </div>
+</html>
